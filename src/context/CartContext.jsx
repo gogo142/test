@@ -2,25 +2,29 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext(null);
 
-export function CartProvider({ children }) {
-  const [items, setItems] = useState(() => {
+function loadCart() {
+  try {
     const saved = localStorage.getItem('cart');
     return saved ? JSON.parse(saved) : [];
-  });
+  } catch {
+    return [];
+  }
+}
+
+export function CartProvider({ children }) {
+  const [items, setItems] = useState(loadCart);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Save the cart whenever it changes.
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(items));
   }, [items]);
 
-  function addItem(product, quantity) {
+  function addItem(product, quantity = 1) {
     setItems((current) => {
       const existing = current.find((i) => i.id === product.id);
       if (existing) {
-        const newQty = Math.min(product.stock, +(existing.quantity + quantity).toFixed(2));
         return current.map((i) =>
-          i.id === product.id ? { ...i, quantity: newQty } : i
+          i.id === product.id ? { ...i, quantity: i.quantity + quantity } : i
         );
       }
       return [
@@ -29,8 +33,7 @@ export function CartProvider({ children }) {
           id: product.id,
           name: product.name,
           price: product.price,
-          unit: product.unit,
-          stock: product.stock,
+          image: product.image,
           quantity,
         },
       ];
@@ -52,7 +55,7 @@ export function CartProvider({ children }) {
     setItems([]);
   }
 
-  const itemCount = items.length;
+  const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
   return (
