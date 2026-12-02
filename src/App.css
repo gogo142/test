@@ -3,7 +3,6 @@
   --light: #f4f8f1;
   --text: #1d1d1d;
 }
-
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -402,8 +401,12 @@ section {
 
 .product-card h3 {
   margin: 4px 0 0;
-  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 450;
   min-height: 1.3em;
+  text-align: center;
 }
 
 .product-card h3.clickable:hover {
