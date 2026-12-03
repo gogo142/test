@@ -9,6 +9,7 @@ import SearchResults from './components/SearchResults';
 import CategoryPage from './components/CategoryPage';
 import ProductPage from './components/ProductPage';
 import AuthPage from './components/AuthPage';
+import useReveal from './hooks/useReveal';
 
 function App() {
   const [page, setPage] = useState('shop');
@@ -16,6 +17,8 @@ function App() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('fruits');
   const [productId, setProductId] = useState(null);
+
+  useReveal(page);
 
   function handleSearch(text) {
     setQuery(text);
@@ -47,7 +50,11 @@ function App() {
 
   return (
     <>
-      <Header onSearch={handleSearch} onLogin={openLogin} />
+      <Header
+        onSearch={handleSearch}
+        onLogin={openLogin}
+        showSearch={page === 'shop' || page === 'product' || page === 'category'}
+      />
       <CartPanel onCheckout={() => setPage('checkout')} />
       <main>
         {page === 'auth' && (

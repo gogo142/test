@@ -15,257 +15,6 @@ section {
   margin: 0 auto;
 }
 
-/* ---------- Header ---------- */
-.header-main {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 24px;
-  margin-top: 30px;
-}
-
-.logo {
-  font-weight: 700;
-  font-size: 22px;
-  color: var(--green);
-  text-decoration: none;
-  margin-left: 24px;
-}
-
-.search {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-/* Desktop: the box is hidden until the search icon is tapped */
-.search-box {
-  position: relative;
-  flex: 1;
-  max-width: 320px;
-  display: none;
-}
-
-.search.is-open .search-box {
-  display: block;
-}
-
-.search-box input {
-  width: 100%;
-  height: 34px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  padding-left: 15px;
-  font-size: 15px;
-  font-family: inherit;
-}
-
-.search button[type="submit"] {
-  background: none;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-}
-
-.suggestions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  margin: 4px 0 0;
-  padding: 4px 0;
-  list-style: none;
-  z-index: 40;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
-
-.suggestions button {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  background: none;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 15px;
-  text-align: left;
-}
-
-.suggestions button:hover {
-  background: var(--light);
-}
-
-.suggestions button span {
-  color: #666;
-  font-size: 13px;
-}
-
-.suggestions .no-match {
-  padding: 8px 12px;
-  color: #666;
-}
-
-.icon-btn {
-  background: none;
-  border: none;
-  color: var(--green);
-  font-size: 28px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  padding: 4px;
-}
-
-.icon-btn:hover {
-  opacity: 0.8;
-}
-
-.cart-icon {
-  position: relative;
-}
-
-.cart-count {
-  position: absolute;
-  top: -2px;
-  right: -4px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  background: var(--green);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.account {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-}
-
-.account .link-btn {
-  margin: 0;
-  color: #666;
-}
-
-.link-btn {
-  background: none;
-  border: none;
-  color: var(--green);
-  cursor: pointer;
-  font-size: 15px;
-  padding: 0;
-  margin-bottom: 8px;
-}
-
-/* Desktop: the open search input is centered in the header, icons stay right */
-@media (min-width: 641px) {
-  .search.is-open .search-box {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(520px, 60vw);
-    max-width: none;
-  }
-}
-
-/* ---------- Mobile header: two clean rows ---------- */
-@media (max-width: 640px) {
-  .header-main {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    grid-template-areas:
-      "logo account cart"
-      "search search search";
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: 0;
-    padding: 30px 30px 20px;
-    border-bottom: 1px solid #e3e3e3;
-    background: #fff;
-    position: sticky;
-    top: 0;
-    z-index: 30;
-  }
-
-  .logo {
-    grid-area: logo;
-    margin-left: 0;
-    font-size: 20px;
-  }
-
-  .account,
-  .header-main > .icon-btn:not(.cart-icon) {
-    grid-area: account;
-  }
-
-  .cart-icon {
-    grid-area: cart;
-  }
-
-  .account-name {
-    display: none;
-  }
-
-  .logout-btn {
-    font-size: 13px;
-    margin: 0;
-  }
-
-  /* Search is always visible, full width, on its own row */
-  .search {
-    grid-area: search;
-    justify-content: stretch;
-    gap: 0;
-    position: relative;
-  }
-
-  .search-box,
-  .search.is-open .search-box {
-    display: block;
-    max-width: none;
-  }
-
-  .search-box input {
-    height: 40px;
-    border-radius: 20px;
-    background: var(--light);
-    border: 1px solid transparent;
-    padding: 0 44px 0 16px;
-    font-size: 16px; /* stops iOS from zooming on focus */
-  }
-
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--green);
-    background: #fff;
-  }
-
-  /* The magnifier sits inside the field on the right */
-  .search-submit {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #666;
-  }
-}
-
 /* ---------- Buttons ---------- */
 .btn-primary {
   background: var(--green);
@@ -400,9 +149,7 @@ section {
 }
 
 .product-card h3 {
-  margin: 4px 0 0;
-  margin-top: 10px;
-  margin-bottom: 20px;
+  margin: 10px 0 20px;
   font-size: 16px;
   font-weight: 450;
   min-height: 1.3em;
@@ -574,6 +321,249 @@ section {
   background: var(--green);
   color: #fff;
   border-color: var(--green);
+}
+
+/* ---------- Header ---------- */
+.header-main {
+  position: relative;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  margin-top: 30px;
+}
+
+.logo {
+  margin: 0 auto 0 24px;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: #000;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  opacity: 0.8;
+}
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.account .link-btn {
+  margin: 0;
+  color: #666;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+/* Desktop search: only the magnifier shows, right next to the profile and cart icons */
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.search-box {
+  display: none;
+  position: relative;
+  width: 260px;
+}
+
+.search.is-open .search-box {
+  display: block;
+}
+
+.search-box input {
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding-left: 15px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.search button[type="submit"] {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: #000;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.suggestions button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.suggestions button:hover {
+  background: var(--light);
+}
+
+.suggestions button span {
+  color: #666;
+  font-size: 13px;
+}
+
+.suggestions .no-match {
+  padding: 8px 12px;
+  color: #666;
+}
+
+/* ---------- Mobile header: logo and icons on top, search bar on its own row ---------- */
+@media (max-width: 640px) {
+  .header-main {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "logo account cart"
+      "search search search";
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 0;
+    padding: 30px 30px 20px;
+    border-bottom: 1px solid #e3e3e3;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .logo {
+    grid-area: logo;
+    margin-left: 0;
+    font-size: 20px;
+  }
+
+  .account,
+  .header-main > .icon-btn:not(.cart-icon) {
+    grid-area: account;
+  }
+
+  .cart-icon {
+    grid-area: cart;
+  }
+
+  .account-name {
+    display: none;
+  }
+
+  .logout-btn {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .search {
+    grid-area: search;
+    position: relative;
+    justify-content: stretch;
+    gap: 0;
+  }
+
+  .search-box,
+  .search.is-open .search-box {
+    display: block;
+    width: 100%;
+  }
+
+  .search-box input {
+    height: 40px;
+    border-radius: 20px;
+    background: var(--light);
+    border: 1px solid transparent;
+    padding: 0 44px 0 16px;
+    font-size: 16px; /* stops iOS from zooming on focus */
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--green);
+    background: #fff;
+  }
+
+  /* The magnifier sits inside the field on the right */
+  .search button[type="submit"] {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+  }
 }
 
 /* ---------- Cart ---------- */
@@ -831,17 +821,21 @@ section {
 
 .product-detail-image {
   position: relative;
-  background: #e8ece6;
   border-radius: 12px;
   overflow: hidden;
   min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .product-detail-image img {
   width: 100%;
-  max-height: 460px;
-  object-fit: cover;
+  height: 100%;
+  max-height: 350px;
+  object-fit: contain;
   border-radius: 12px;
+  display: block;
 }
 
 .product-detail-info h1 {
@@ -1035,4 +1029,57 @@ section {
     padding-top: 12px;
     border-top: 1px solid #eee;
   }
+
+  /* Product page: center the info block on phones */
+  .product-detail-info {
+    text-align: center;
+  }
+
+  .product-detail-info .detail-qty {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .product-detail-info .detail-add,
+  .product-detail-info .price-locked {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.suggestions button:hover,
+.suggestions button.active {
+  background: var(--light);
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition:
+opacity 2s cubic-bezier(0.22, 1, 0.36, 1),
+transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+opacity: 1;
+transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.reveal {
+opacity: 1;
+transform: none;
+transition: none;
+}
+}
+
+.category-grid .reveal .category-tile {
+  width: 100%;
+  height: 100%;
+}
+
+.product-grid .reveal {
+  height: 100%;
 }

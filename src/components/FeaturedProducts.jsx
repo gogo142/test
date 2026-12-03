@@ -3,6 +3,7 @@ import ProductCard from './ProductCard';
 import Pagination from './Pagination';
 import { useCart } from '../context/CartContext';
 import { products, PAGE_SIZE } from '../data/products';
+import useReveal from '../hooks/useReveal';
 
 export default function FeaturedProducts({ onOpen, onLogin })  {
   const { addItem } = useCart();
@@ -12,17 +13,20 @@ export default function FeaturedProducts({ onOpen, onLogin })  {
   const start = (page - 1) * PAGE_SIZE;
   const visible = products.slice(start, start + PAGE_SIZE);
 
+  useReveal(page);
+
   return (
     <section className="featured">
       <h2>Våra utval</h2>
       <div className="product-grid">
-        {visible.map((p) => (
+       {visible.map((p) => (
+        <div key={p.id} className="reveal">
           <ProductCard
-            key={p.id}
             product={p}
             onAdd={(item) => addItem(item, item.quantity)}
             onOpen={onOpen}
           />
+        </div>
         ))}
       </div>
       <Pagination

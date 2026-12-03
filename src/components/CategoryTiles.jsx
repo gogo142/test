@@ -22,16 +22,17 @@ export default function CategoryTiles({ onSelect }) {
       </button>
 
       <div className={`category-grid ${open ? 'is-open' : ''}`}>
-        {categories.map((c) => (
+       {categories.map((c) => (
+        <div key={c.slug} className="reveal">
           <button
-            key={c.slug}
             className="category-tile"
             onClick={() => onSelect(c.slug)}
           >
             <span className="emoji">{c.emoji}</span>
             <span>{c.name}</span>
           </button>
-        ))}
+        </div>
+      ))}
       </div>
     </section>
   );
