@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CategorySlider from './CategorySlider';
 
 export const categories = [
   { slug: 'fruits', name: 'Frukt', emoji: '🍎' },
   { slug: 'vegetables', name: 'Grönsaker', emoji: '🥕' },
   { slug: 'herbs', name: 'Kolonial', emoji: '🌿' },
+  { slug: 'fruits', name: 'Frukt', emoji: '🍎' },
+  { slug: 'vegetables', name: 'Grönsaker', emoji: '🥕' },
 ];
 
 export default function CategoryTiles({ onSelect }) {
@@ -22,17 +25,7 @@ export default function CategoryTiles({ onSelect }) {
       </button>
 
       <div className={`category-grid ${open ? 'is-open' : ''}`}>
-       {categories.map((c) => (
-        <div key={c.slug} className="reveal">
-          <button
-            className="category-tile"
-            onClick={() => onSelect(c.slug)}
-          >
-            <span className="emoji">{c.emoji}</span>
-            <span>{c.name}</span>
-          </button>
-        </div>
-      ))}
+        <CategorySlider categories={categories} onSelect={onSelect} />
       </div>
     </section>
   );

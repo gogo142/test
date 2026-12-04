@@ -1137,3 +1137,116 @@ padding: 48px 24px;
 font-size: 18px;
 margin-top: 48px;
 }
+
+/* The slider sits inside .category-grid, so make that a normal block */
+.categories .category-grid {
+  display: block;
+}
+
+.category-swiper {
+  padding: 12px 0 0;
+}
+
+.category-swiper .swiper-slide {
+  height: auto;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.category-swiper .swiper-slide-active {
+  opacity: 1;
+}
+
+/* The card: tall, light green, white border on the centered one */
+.cat-card {
+  width: 100%;
+  height: 320px;
+  font-family: inherit;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 16px 24px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.swiper-slide-active .cat-card {
+  border-color: #c9d3c4;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* Emoji placeholder: swap for an <img> later */
+.cat-emoji {
+  font-size: 110px;
+  line-height: 1;
+  margin: auto 0;
+}
+
+.cat-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.cat-card:hover .cat-btn {
+  filter: brightness(1.1);
+}
+
+/* Pagination dots: the active one stretches into a green pill */
+.category-swiper .swiper-pagination {
+  position: static;
+  margin-top: 20px;
+  padding-bottom: 8px;
+}
+
+.category-swiper .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #c9d3c4;
+  opacity: 1;
+  border-radius: 6px;
+  transition: width 0.3s, background 0.3s;
+}
+
+.category-swiper .swiper-pagination-bullet-active {
+  width: 32px;
+  background: var(--green);
+}
+
+/* Phones: the Filter toggle still opens and closes the slider */
+@media (max-width: 640px) {
+  .categories .category-grid {
+    display: none;
+  }
+
+  .categories .category-grid.is-open {
+    display: block;
+    margin-top: 40px;
+  }
+
+  .category-swiper .swiper-pagination {
+    margin-top: 35px;
+    margin-bottom: -10px;
+}
+
+  .cat-card {
+    height: 260px;
+  }
+
+  .cat-emoji {
+    font-size: 90px;
+  }
+}
