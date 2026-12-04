@@ -1,6 +1,6 @@
 export const products = [
-  { id: 1, name: 'Ajvar mild 2,4 kg', price: 3.2, category: 'vegetables', image: '/images/products/Ajvar_mild_2_4_kg.png' },
-  { id: 2, name: 'Ajvar stark 2,4 kg', price: 1.5, category: 'herbs', image: '/images/products/Ajvar_stark_2_4_kg.png' },
+  { id: 1, name: 'Ajvar mild 2,4 kg', price: 3.2, category: 'Kolonial ', image: '/images/products/Ajvar_mild_2_4_kg.png' },
+  { id: 2, name: 'Ajvar stark 2,4 kg', price: 1.5, category: 'Kolonial ', image: '/images/products/Ajvar_stark_2_4_kg.png' },
   { id: 3, name: 'Auberginepuré 4,2 kg', price: 1.8, category: 'vegetables', image: '/images/products/Auberginepuré_4_2_kg.png' },
   { id: 4, name: 'Extra Virgin olivolja Original 5lit', price: 1.2, category: 'fruits', image: '/images/products/Extra_Virgin_olivolja_Original_5lit.png' },
   { id: 5, name: 'Extra Virgin olivolja PDO Kalamata 5lit', price: 1.9, category: 'fruits', image: '/images/products/Extra_Virgin_olivolja_PDO_Kalamata_5lit.png' },

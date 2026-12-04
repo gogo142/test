@@ -1083,3 +1083,57 @@ transition: none;
 .product-grid .reveal {
   height: 100%;
 }
+
+/* Desktop only: center the search box when it's open */
+@media (min-width: 641px) {
+  .header-main {
+    position: relative;
+  }
+
+  .search.is-open .search-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+  }
+}
+
+/* Pagination: all text black */
+.pagination button
+{
+  color: #000;
+}
+
+/* Desktop only: align the header icons and nudge them left */
+@media (min-width: 641px) {
+  .header-main {
+    align-items: center;
+  }
+
+  .account,
+  .account .link-btn,
+  .header-main > .icon-btn,
+  .search,
+  .search button[type="submit"],
+  .cart-icon {
+    margin-top: 0;
+    margin-bottom: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+
+  .header-main > .icon-btn:last-child,
+  .cart-icon:last-child {
+    margin-right: 16px;
+  }
+}
+
+.site-footer {
+color: #706f6f;
+text-align: center;
+padding: 48px 24px;
+font-size: 18px;
+margin-top: 48px;
+}

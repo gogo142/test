@@ -10,6 +10,7 @@ import CategoryPage from './components/CategoryPage';
 import ProductPage from './components/ProductPage';
 import AuthPage from './components/AuthPage';
 import useReveal from './hooks/useReveal';
+import Footer from './components/Footer';
 
 function App() {
   const [page, setPage] = useState('shop');
@@ -90,6 +91,7 @@ function App() {
         )}
         {page === 'checkout' && <Checkout onBack={() => setPage('shop')} />}
       </main>
+      <Footer />
     </>
   );
 }
