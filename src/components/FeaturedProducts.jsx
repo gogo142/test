@@ -17,7 +17,7 @@ export default function FeaturedProducts({ onOpen, onLogin })  {
 
   return (
     <section className="featured">
-      <h2>Våra utval</h2>
+      <h2 className='product_title'>Våra utval</h2>
       <div className="product-grid">
        {visible.map((p) => (
         <div key={p.id} className="reveal">

@@ -126,6 +126,23 @@ section {
 }
 
 /* ---------- Product grid and cards ---------- */
+.product_title{
+  font-size: 35px;
+  font-weight: 300;
+  line-height: 1;
+  margin: auto;
+  margin-bottom: 60px;
+}
+.product_title::before{
+  content: '';
+	position: absolute;
+	margin-top: 45px;
+	background-color: #2f7d32;
+	height: 2px;
+	box-sizing: border-box;
+	width: 75px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -294,7 +311,8 @@ section {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: 60px;
+  margin-bottom: -50px;
 }
 
 .pagination button {
