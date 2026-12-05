@@ -1,13 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { api } from '../api'; // adjust the path if your api.js lives elsewhere
 
 const AuthContext = createContext(null);
 
-const USERS_KEY = 'users';
 const SESSION_KEY = 'currentUser';
-
-function readUsers() {
-  return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -20,38 +16,47 @@ export function AuthProvider({ children }) {
     else localStorage.removeItem(SESSION_KEY);
   }, [user]);
 
-  // PROTOTYPE ONLY: replace with a real backend call later.
-  function register({ name, email, phone, password }) {
-    const users = readUsers();
-    const exists = users.some((u) => u.email.toLowerCase() === email.toLowerCase());
-    if (exists) return { ok: false, error: 'An account with this email already exists.' };
-
-    const newUser = { id: Date.now(), name, email, phone, password };
-    localStorage.setItem(USERS_KEY, JSON.stringify([...users, newUser]));
-
-    const { password: _pw, ...safeUser } = newUser;
-    setUser(safeUser);
-    return { ok: true };
+  async function register({ name, email, phone, password }) {
+    try {
+      const data = await api('/auth/register', 'POST', { name, email, phone, password });
+      localStorage.setItem('token', data.token);
+      setUser(data.user);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
   }
 
-  // PROTOTYPE ONLY: replace with a real backend call later.
-  function login({ email, password }) {
-    const found = readUsers().find(
-      (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
-    );
-    if (!found) return { ok: false, error: 'Wrong email or password.' };
-
-    const { password: _pw, ...safeUser } = found;
-    setUser(safeUser);
-    return { ok: true };
+  async function login({ email, password }) {
+    try {
+      const data = await api('/auth/login', 'POST', { email, password });
+      localStorage.setItem('token', data.token);
+      setUser(data.user);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
   }
 
   function logout() {
+    localStorage.removeItem('token');
     setUser(null);
   }
 
+  async function deleteAccount(password) {
+  try {
+    await api('/auth/me', 'DELETE', { password });
+    localStorage.removeItem('token');
+    if (user) localStorage.removeItem('cart-' + user.id);
+    setUser(null);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
   return (
-    <AuthContext.Provider value={{ user, register, login, logout }}>
+    <AuthContext.Provider value={{ user, register, login, logout, deleteAccount }}>
       {children}
     </AuthContext.Provider>
   );

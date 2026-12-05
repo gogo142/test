@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { usePrices } from '../context/PriceContext'; // NEW
 import PriceGate from './PriceGate';
 import ProductCard from './ProductCard';
 import { products, getProductById } from '../data/products';
@@ -10,10 +11,11 @@ const fmt = new Intl.NumberFormat('sv-SE', { style: 'currency', currency: 'SEK' 
 export default function ProductPage({ productId, onOpen, onBack, onLogin }) {
   const { user } = useAuth();
   const { addItem } = useCart();
-  const product = getProductById(productId);
+  const { getPrice } = usePrices(); // NEW
+  const baseProduct = getProductById(productId); // CHANGED: was "product"
   const [quantity, setQuantity] = useState(1);
 
-  if (!product) {
+  if (!baseProduct) {
     return (
       <section className="product-page">
         <button className="link-btn" onClick={onBack}>← Tillbaka till produkterna</button>
@@ -22,17 +24,18 @@ export default function ProductPage({ productId, onOpen, onBack, onLogin }) {
     );
   }
 
+  // NEW: a copy of the product with the admin's price, if there is one
+  const product = { ...baseProduct, price: getPrice(baseProduct) };
+
   const total = product.price * quantity;
   const related = products.filter((p) => p.id !== product.id).slice(0, 4);
 
   function decrease() {
     setQuantity((q) => Math.max(1, q - 1));
   }
-
   function increase() {
     setQuantity((q) => q + 1);
   }
-
   function handleAdd() {
     addItem(product, quantity);
     setQuantity(1);
@@ -47,13 +50,14 @@ export default function ProductPage({ productId, onOpen, onBack, onLogin }) {
           <img
             src={product.image}
             alt={product.name}
-            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
           />
         </div>
 
         <div className="product-detail-info">
           <h1>{product.name}</h1>
-
           <PriceGate onLogin={onLogin}>
             <p className="detail-price">{fmt.format(product.price)}</p>
           </PriceGate>

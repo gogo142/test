@@ -32,21 +32,20 @@ export default function AuthPage({ onDone, onBack }) {
     return e;
   }
 
-  function handleSubmit(ev) {
+async function handleSubmit(ev) {
     ev.preventDefault();
     setServerError('');
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    const result =
-      mode === 'login'
-        ? login({ email: form.email, password: form.password })
-        : register(form);
+    const result = await (mode === 'login'
+    ? login({ email: form.email, password: form.password })
+    : register(form));
 
     if (!result.ok) {
-      setServerError(result.error);
-      return;
+    setServerError(result.error);
+    return;
     }
     onDone();
   }

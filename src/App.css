@@ -478,15 +478,16 @@ section {
 }
 
 .suggestions button {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  background: none;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 15px;
-  text-align: left;
+width: 100%;
+display: flex;
+justify-content: space-between;
+background: none;
+border: none;
+padding: 8px 12px;
+cursor: pointer;
+font-size: 15px;
+text-align: left;
+color: #000;
 }
 
 .suggestions button:hover {
@@ -1202,9 +1203,11 @@ margin-top: 48px;
 
 /* Emoji placeholder: swap for an <img> later */
 .cat-emoji {
-  font-size: 110px;
-  line-height: 1;
-  margin: auto 0;
+  width: 60%;
+  height: 190px;
+  background-image: url('../public/images/products/kiwi.png');
+  background-position: center;
+  background-size: cover;
 }
 
 .cat-btn {
@@ -1264,7 +1267,8 @@ margin-top: 48px;
     height: 260px;
   }
 
-  .cat-emoji {
-    font-size: 90px;
-  }
+ .cat-emoji {
+  width: 85%;
+  height: 150px;
+}
 }

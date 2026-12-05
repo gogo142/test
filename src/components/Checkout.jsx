@@ -2,6 +2,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../api'; // NEW: adjust the path if your api.js lives elsewhere
 
 // Fill these in from your EmailJS account.
 const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
@@ -60,6 +61,18 @@ export default function Checkout({ onBack }) {
     setSending(true);
     setSendError('');
     try {
+      // NEW: save the order to MongoDB first
+      await api('/orders', 'POST', {
+        lines: items.map((i) => ({
+          productId: i.id,
+          name: i.name,
+          quantity: i.quantity,
+          price: i.price,
+        })),
+        total: subtotal,
+      });
+
+      // Then send the email
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, {
         publicKey: EMAILJS_PUBLIC_KEY,
       });
@@ -77,6 +90,17 @@ export default function Checkout({ onBack }) {
       <section className="checkout">
         <h2>Tack för din beställning!</h2>
         <p>Vi har tagit emot din beställning och hör av oss snart.</p>
+        <button className="link-btn" onClick={onBack}>Tillbaka till produkterna</button>
+      </section>
+    );
+  }
+
+  // NEW: guests cannot check out
+  if (!user) {
+    return (
+      <section className="checkout">
+        <h2>Beställning</h2>
+        <p>Du måste logga in för att beställa.</p>
         <button className="link-btn" onClick={onBack}>Tillbaka till produkterna</button>
       </section>
     );
@@ -114,11 +138,7 @@ export default function Checkout({ onBack }) {
               <input value={form.address} onChange={(e) => update('address', e.target.value)} />
             </Field>
             <Field label="Meddelande (frivilligt)">
-              <textarea
-                rows="2"
-                value={form.notes}
-                onChange={(e) => update('notes', e.target.value)}
-              />
+              <textarea rows="2" value={form.notes} onChange={(e) => update('notes', e.target.value)} />
             </Field>
           </fieldset>
         </div>
@@ -137,7 +157,9 @@ export default function Checkout({ onBack }) {
             <strong>Totalt</strong>
             <strong>{subtotal.toFixed(2)} Kr</strong>
           </div>
+
           {sendError && <p className="error">{sendError}</p>}
+
           <button type="submit" className="checkout-btn" disabled={sending}>
             {sending ? 'Skickar...' : 'Skicka beställning'}
           </button>

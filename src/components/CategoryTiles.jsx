@@ -2,7 +2,7 @@ import { useState } from 'react';
 import CategorySlider from './CategorySlider';
 
 export const categories = [
-  { slug: 'fruits', name: 'Frukt', emoji: '🍎' },
+  { slug: 'fruits', name: 'Frukt', emoji: '🍎'},
   { slug: 'vegetables', name: 'Grönsaker', emoji: '🥕' },
   { slug: 'herbs', name: 'Kolonial', emoji: '🌿' },
   { slug: 'fruits', name: 'Frukt', emoji: '🍎' },

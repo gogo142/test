@@ -1,10 +1,16 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
 
-function loadCart() {
+function cartKey(user) {
+  return user ? 'cart-' + user.id : null;
+}
+
+function loadCart(key) {
+  if (!key) return [];
   try {
-    const saved = localStorage.getItem('cart');
+    const saved = localStorage.getItem(key);
     return saved ? JSON.parse(saved) : [];
   } catch {
     return [];
@@ -12,12 +18,22 @@ function loadCart() {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(loadCart);
+  const { user } = useAuth();
+  const key = cartKey(user);
+
+  const [items, setItems] = useState(() => loadCart(key));
   const [isOpen, setIsOpen] = useState(false);
 
+  // When the user changes (login or logout), load that user's cart
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(items));
-  }, [items]);
+    setItems(loadCart(key));
+    setIsOpen(false);
+  }, [key]);
+
+  // Save the cart under the user's own key
+  useEffect(() => {
+    if (key) localStorage.setItem(key, JSON.stringify(items));
+  }, [items, key]);
 
   function addItem(product, quantity = 1) {
     setItems((current) => {
