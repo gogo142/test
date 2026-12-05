@@ -1180,7 +1180,7 @@ margin-top: 48px;
 /* The card: tall, light green, white border on the centered one */
 .cat-card {
   width: 100%;
-  height: 320px;
+  height: 400px;
   font-family: inherit;
   cursor: pointer;
   user-select: none;
@@ -1204,7 +1204,7 @@ margin-top: 48px;
 /* Emoji placeholder: swap for an <img> later */
 .cat-emoji {
   width: 60%;
-  height: 190px;
+  height: 300px;
   background-image: url('../public/images/products/kiwi.png');
   background-position: center;
   background-size: cover;
@@ -1215,8 +1215,8 @@ margin-top: 48px;
   color: #fff;
   border: none;
   border-radius: 6px;
-  padding: 10px 28px;
-  font-size: 16px;
+  padding: 8px 20px;
+  font-size: 12px;
   font-family: inherit;
   cursor: pointer;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
@@ -1268,7 +1268,7 @@ margin-top: 48px;
   }
 
  .cat-emoji {
-  width: 85%;
-  height: 150px;
+  width: 90%;
+  height: 170px;
 }
 }
