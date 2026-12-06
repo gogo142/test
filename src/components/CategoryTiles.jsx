@@ -2,11 +2,9 @@ import { useState } from 'react';
 import CategorySlider from './CategorySlider';
 
 export const categories = [
-  { slug: 'fruits', name: 'Frukt', emoji: '🍎'},
-  { slug: 'vegetables', name: 'Grönsaker', emoji: '🥕' },
-  { slug: 'herbs', name: 'Kolonial', emoji: '🌿' },
-  { slug: 'fruits', name: 'Frukt', emoji: '🍎' },
-  { slug: 'vegetables', name: 'Grönsaker', emoji: '🥕' },
+  { slug: 'kolonial', name: 'Kolonial', image: '/images/products/torrvaror.jpg' },
+  { slug: 'frukt', name: 'Frukt & grönt', image: '/images/products/frukt.jpg' },
+  { slug: 'mejeri', name: 'Mejeri, ost och ägg', image: '/images/products/mejeri.jpg' },
 ];
 
 export default function CategoryTiles({ onSelect }) {

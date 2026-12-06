@@ -68,7 +68,13 @@ export default function CategorySlider({ categories, onSelect }) {
               }
             }}
           >
-            <div className="cat-emoji"></div>
+            <div className="cat-emoji">
+              {c.image ? (
+                <img src={c.image} alt={c.name} draggable={false} />
+              ) : (
+                c.emoji
+              )}
+            </div>
             <span className="cat-btn">{c.name}</span>
           </div>
         </SwiperSlide>
