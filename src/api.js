@@ -1,4 +1,4 @@
-const API = 'http://localhost:5000/api';
+const API = 'https://primafresh-api.onrender.com/api';
 
 export async function api(path, method = 'GET', body) {
   const token = localStorage.getItem('token');
