@@ -2,7 +2,7 @@ export const products = [
   //frukt & grönsaker
   { id: 1, name: 'Apelsin', price: 3.2, category: 'frukt', image: '/images/products/apelsin.webp' },
   { id: 2, name: 'Banan', price: 1.5, category: 'frukt', image: '/images/products/banan.jpg' },
-  { id: 3, name: 'Ananas', price: 1.8, category: 'frukt', image: '/images/products/Ananas.webp' },
+  { id: 3, name: 'Ananas sweet 9-10st', price: 1.8, category: 'frukt', image: '/images/products/Ananas.webp' },
   { id: 4, name: 'Blåbär ask', price: 1.2, category: 'frukt', image: '/images/products/blåbär.webp' },
   { id: 5, name: 'Cantaloupe melon', price: 1.9, category: 'frukt', image: '/images/products/melon.jpg' },
   { id: 6, name: 'Clementin', price: 1.1, category: 'frukt', image: '/images/products/clementin.jpg' },
@@ -28,7 +28,18 @@ export const products = [
   { id: 26, name: 'Passionsfrukt', price: 7.5, category: 'frukt', image: '/images/products/Passionsfrukt.png' },
   { id: 27, name: 'Physalis', price: 7.5, category: 'frukt', image: '/images/products/Physalis.jpg' },
   { id: 28, name: 'Plommon röd', price: 7.5, category: 'frukt', image: '/images/products/Plommon_röd.webp' },
-
+  { id: 29, name: 'Brysselkål 500G', price: 7.5, category: 'frukt', image: '/images/products/bryssel.webp' },
+  { id: 30, name: 'Grönkål strimlad 4x500G', price: 7.5, category: 'frukt', image: '/images/products/Grönkål_s.png' },
+  { id: 31, name: 'Jalapeno grön', price: 7.5, category: 'frukt', image: '/images/products/Jalapeno_g.jpg' },
+  { id: 32, name: 'Potatis strimlad 6mm (rösti)', price: 7.5, category: 'frukt', image: '/images/products/Potatis_s.webp' },
+  { id: 33, name: 'Alfa groddar eko 4x500G', price: 7.5, category: 'frukt', image: '/images/products/Alfa.webp' },
+  { id: 34, name: 'Amandine potatis', price: 7.5, category: 'frukt', image: '/images/products/potatis.webp' },
+  { id: 35, name: 'Ananas jumbo 4-7st', price: 7.5, category: 'frukt', image: '/images/products/Ananas_j.jpg' },
+  { id: 36, name: 'Ananas tärnad 20x20', price: 7.5, category: 'frukt', image: '/images/products/Ananas_t.webp' },
+  { id: 37, name: 'Apelsin klyftad utan skal', price: 7.5, category: 'frukt', image: '/images/products/Apelsin_u_skal.webp' },
+  { id: 38, name: 'Atsinakrasse', price: 7.5, category: 'frukt', image: '/images/products/Atsina.png' },   
+  { id: 39, name: 'Aubergine', price: 7.5, category: 'frukt', image: '/images/products/aubergine.jpg' },
+  { id: 40, name: 'Aubergine tärnad 10mm 2KG', price: 7.5, category: 'frukt', image: '/images/products/Aubergine_t.png' },
   //kolonial
 ];
 
