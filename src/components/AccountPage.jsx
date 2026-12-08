@@ -38,7 +38,7 @@ export default function AccountPage({ onBack, onDeleted }) {
     <section className="auth-page">
       <button className="link-btn" onClick={onBack}>← Tillbaka till produkterna</button>
       <div className="auth-card">
-        <h2>Mitt konto</h2>
+        <h2 className='account_title'>Mitt konto</h2>
         <p><strong>Namn:</strong> {user.name}</p>
         <p><strong>Email:</strong> {user.email}</p>
         <p><strong>Mobilnummer:</strong> {user.phone}</p>
@@ -51,7 +51,7 @@ export default function AccountPage({ onBack, onDeleted }) {
 
         <form onSubmit={handleDelete} noValidate>
           <label className="field">
-            <span>Lösenord</span>
+            <span className='password'>Lösenord</span>
             <input
               type="password"
               autoComplete="current-password"
@@ -70,15 +70,16 @@ export default function AccountPage({ onBack, onDeleted }) {
           </label>
 
           {error && <p className="error server-error">{error}</p>}
-
+          <div className='auth_btn_con'>
           <button
             type="submit"
-            className="checkout-btn"
+            className="auth-btn"
             style={{ background: '#b00020' }}
             disabled={busy}
           >
             {busy ? 'Tar bort...' : 'Ta bort mitt konto'}
           </button>
+          </div>
         </form>
       </div>
     </section>

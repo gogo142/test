@@ -5,9 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
 
 // Fill these in from your EmailJS account.
-const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID = 'service_x6gb1jt';
+const EMAILJS_TEMPLATE_ID = 'template_u4famdf';
+const EMAILJS_PUBLIC_KEY = 'w_SdFxnpj1wnZZvdM';
 
 export default function Checkout({ onBack }) {
   const { items, subtotal, clearCart } = useCart();
@@ -96,8 +96,8 @@ export default function Checkout({ onBack }) {
   if (sent) {
     return (
       <section className="checkout">
-        <h2>Tack för din beställning!</h2>
-        <p>Vi har tagit emot din beställning och hör av oss snart.</p>
+        <h2>Tack för din beställning</h2>
+        <p>Vi har tagit emot din beställning</p>
         <button className="link-btn" onClick={onBack}>Tillbaka till produkterna</button>
       </section>
     );
@@ -135,7 +135,7 @@ export default function Checkout({ onBack }) {
             <legend>Din information</legend>
 
             <Field label="Namn" error={errors.name}>
-              <input value={form.name} onChange={(e) => update('name', e.target.value)} />
+              <input value={form.name} onChange={(e) => update('name', e.target.value)} name='name'/>
             </Field>
 
             <Field label="Mobilnummer" error={errors.phone}>
