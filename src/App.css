@@ -161,6 +161,7 @@ section {
   flex-direction: column;
   gap: 6px;
   background: #fff;
+  cursor: pointer;
 }
 
 .product-card.is-out {
@@ -688,6 +689,23 @@ color: #000;
   color: #666;
 }
 
+.btn_con{
+  display: flex;
+  margin-top: 30px;
+}
+
+.login_btn{
+  width: 30%;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: auto;
+}
+
 .checkout-btn {
   width: 100%;
   background: var(--green);
@@ -861,7 +879,8 @@ color: #000;
 
 .product-detail-info h1 {
   margin: 4px 0;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  font-weight: 250;
 }
 
 .crumbs {
@@ -891,15 +910,13 @@ color: #000;
 .detail-qty {
   max-width: 240px;
   margin: 16px 0;
-  margin-top: 45px;
-  margin-left: -2px;
 }
 
 .detail-add {
   width: 230px;
   height: 50px;
   font-size: 15px;
-  margin-top: 30px;
+  margin-top: 10px;
 }
 
 .related {
@@ -909,6 +926,7 @@ color: #000;
 /* ---------- Login and sign-up ---------- */
 .auth-page {
   max-width: 480px;
+  margin-bottom: -90px;
 }
 
 .auth-card {
@@ -950,6 +968,7 @@ color: #000;
   background: #fdecea;
   padding: 8px 12px;
   border-radius: 6px;
+  margin-bottom: 10px;
 }
 
 .auth-switch {
@@ -1320,6 +1339,8 @@ margin-top: 48px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 30px;
 }
 
 .pack-option {
@@ -1430,9 +1451,36 @@ margin-top: 48px;
   .admin-price-col {
     width: 80px;
   }
+
+  .product-page{
+    margin-bottom: -60px;
+  }
 }
 .cart-item-pack {
   font-size: 13px;
   color: #666;
   margin-top: 2px;
+}
+
+.login_title{
+  font-size: 35px;
+  font-weight: 300;
+  padding-bottom: 10px;
+}
+
+.related_title{
+  font-size: 35px;
+  font-weight: 300;
+  line-height: 1;
+  margin: auto;
+  margin-bottom: 50px;
+}
+.related_title::before{
+  content: '';
+	position: absolute;
+	margin-top: 45px;
+	background-color: #2f7d32;
+	height: 2px;
+	box-sizing: border-box;
+	width: 75px;
 }

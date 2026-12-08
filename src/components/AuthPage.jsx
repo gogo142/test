@@ -76,7 +76,7 @@ async function handleSubmit(ev) {
           </button>
         </div>
 
-        <h2>{mode === 'login' ? 'Välkommen tillbaka' : 'Gå med PrimaFresh'}</h2>
+        <h2 className='login_title'>{mode === 'login' ? 'Välkommen' : 'Gå med PrimaFresh'}</h2>
 
         <form onSubmit={handleSubmit} noValidate>
           {mode === 'register' && (
@@ -134,11 +134,12 @@ async function handleSubmit(ev) {
             </label>
           )}
 
-          {serverError && <p className="error server-error">{serverError}</p>}
-
-          <button type="submit" className="checkout-btn">
-            {mode === 'login' ? 'Logga in' : 'Skapa konto'}
-          </button>
+          {serverError && <p className="error server-error">Fel email eller lösenord</p>}
+          <div className='btn_con'>
+            <button type="submit" className="login_btn">
+              {mode === 'login' ? 'Logga in' : 'Skapa konto'}
+            </button>
+          </div>
         </form>
 
         <p className="auth-switch">
