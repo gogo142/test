@@ -15,6 +15,8 @@ import { useAuth } from './context/AuthContext';
 import { api } from './api';
 import useReveal from './hooks/useReveal';
 import Footer from './components/Footer';
+import { CiCirclePlus } from "react-icons/ci";
+import { TbArrowBack } from "react-icons/tb";
 
 function App() {
   const { user } = useAuth();
@@ -139,16 +141,16 @@ function App() {
       </main>
 
       {isAdmin && (
-        <div style={{ textAlign: 'center', marginTop: 24 }}>
+        <div style={{ textAlign: 'center', marginTop: 60, marginBottom: -70 }}>
           <button
             className="link-btn"
-            style={{ color: '#bbb', fontSize: 12 }}
+            style={{ color: '#000', fontSize: 30 }}
             onClick={() => {
               setPage(page === 'admin' ? 'shop' : 'admin');
               window.scrollTo(0, 0);
             }}
           >
-            {page === 'admin' ? 'Tillbaka' : 'Admin'}
+            {page === 'admin' ? <TbArrowBack /> : <CiCirclePlus />}
             {unseen > 0 && page !== 'admin' && (
               <span
                 style={{

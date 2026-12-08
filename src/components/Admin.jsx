@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { usePrices } from '../context/PriceContext';
+import { PACKS } from '../data/products';
 
 export default function Admin() {
-  const { products, getPrice, reload } = usePrices();
+  const { products, getPrice, hasOverride, reload } = usePrices();
   const [orders, setOrders] = useState([]);
   const [unseen, setUnseen] = useState(0);
   const [query, setQuery] = useState('');
@@ -25,9 +26,15 @@ export default function Admin() {
     return () => clearInterval(timer);
   }, []);
 
-  async function savePrice(productId, value) {
+  async function savePrice(product, pack, value) {
+    const url = '/prices/' + product.id + '/' + pack.id;
     try {
-      await api('/prices/' + productId, 'PUT', { price: Number(value) });
+      if (value === '') {
+        // Empty field: remove the override so the default comes back
+        if (hasOverride(product, pack.id)) await api(url, 'DELETE');
+      } else {
+        await api(url, 'PUT', { price: Number(value) });
+      }
       await reload();
       setMessage('Priset sparades.');
     } catch (err) {
@@ -54,7 +61,6 @@ export default function Admin() {
           </span>
         )}
       </h2>
-
       {message && <p className="hint">{message}</p>}
 
       <h3>Beställningar</h3>
@@ -73,7 +79,8 @@ export default function Admin() {
           <ul>
             {o.lines.map((l, idx) => (
               <li key={idx}>
-                {l.name} x {l.quantity} = {(l.price * l.quantity).toFixed(2)} Kr
+                {l.name} {l.packLabel ? '(' + l.packLabel + ') ' : ''}
+                x {l.quantity} = {(l.price * l.quantity).toFixed(2)} Kr
               </li>
             ))}
           </ul>
@@ -89,16 +96,43 @@ export default function Admin() {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+
+      <div className="admin-price-head">
+        <span style={{ flex: 1 }}>Produkt</span>
+        {PACKS.map((pack) => (
+          <span key={pack.id} className="admin-price-col">
+            {pack.label} ({pack.units} st)
+          </span>
+        ))}
+      </div>
+
       {shown.map((p) => (
-        <div key={p.id} style={{ display: 'flex', gap: 12, padding: '4px 0' }}>
+        <div key={p.id} className="admin-price-row">
           <span style={{ flex: 1 }}>{p.name}</span>
-          <input
-            type="number"
-            step="0.01"
-            style={{ width: 100 }}
-            defaultValue={getPrice(p)}
-            onBlur={(e) => savePrice(p.id, e.target.value)}
-          />
+          {PACKS.map((pack) => (
+            <input
+              key={pack.id + ':' + getPrice(p, pack.id) + ':' + hasOverride(p, pack.id)}
+              className="admin-price-col"
+              type="number"
+              step="0.01"
+              min="0"
+              // Styck always shows a value. Kolli shows its own price only
+              // when set, otherwise the default as a placeholder.
+              defaultValue={
+                pack.id === 'styck' || hasOverride(p, pack.id)
+                  ? getPrice(p, pack.id)
+                  : ''
+              }
+              placeholder={String(getPrice(p, pack.id))}
+              onBlur={(e) => {
+                const was = hasOverride(p, pack.id) || pack.id === 'styck'
+                  ? String(getPrice(p, pack.id))
+                  : '';
+                // Only save when the value actually changed
+                if (e.target.value !== was) savePrice(p, pack, e.target.value);
+              }}
+            />
+          ))}
         </div>
       ))}
     </section>

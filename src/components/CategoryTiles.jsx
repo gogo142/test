@@ -2,9 +2,9 @@ import { useState } from 'react';
 import CategorySlider from './CategorySlider';
 
 export const categories = [
-  { slug: 'kolonial', name: 'Kolonial', image: '/images/products/torrvaror.jpg' },
+  //{ slug: 'kolonial', name: 'Kolonial', image: '/images/products/torrvaror.jpg' },
   { slug: 'frukt', name: 'Frukt & grönt', image: '/images/products/frukt.jpg' },
-  { slug: 'mejeri', name: 'Mejeri, ost och ägg', image: '/images/products/mejeri.jpg' },
+  //{ slug: 'mejeri', name: 'Mejeri, ost och ägg', image: '/images/products/mejeri.jpg' },
 ];
 
 export default function CategoryTiles({ onSelect }) {

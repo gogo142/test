@@ -2,7 +2,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../api'; // NEW: adjust the path if your api.js lives elsewhere
+import { api } from '../api';
 
 // Fill these in from your EmailJS account.
 const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
@@ -12,7 +12,6 @@ const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
 export default function Checkout({ onBack }) {
   const { items, subtotal, clearCart } = useCart();
   const { user } = useAuth();
-
   const [form, setForm] = useState({
     name: user ? user.name : '',
     phone: user ? user.phone : '',
@@ -44,8 +43,12 @@ export default function Checkout({ onBack }) {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
+    // PACK: the email text shows the pack instead of the missing i.unit
     const orderLines = items
-      .map((i) => `${i.name} x ${i.quantity} ${i.unit} = ${(i.price * i.quantity).toFixed(2)}`)
+      .map(
+        (i) =>
+          `${i.name} (${i.packLabel}, ${i.units} styck) x ${i.quantity} = ${(i.price * i.quantity).toFixed(2)}`
+      )
       .join('\n');
 
     const params = {
@@ -61,11 +64,15 @@ export default function Checkout({ onBack }) {
     setSending(true);
     setSendError('');
     try {
-      // NEW: save the order to MongoDB first
+      // Save the order to MongoDB first
       await api('/orders', 'POST', {
+        // PACK: the three new fields go with every line
         lines: items.map((i) => ({
           productId: i.id,
           name: i.name,
+          packId: i.packId,
+          packLabel: i.packLabel,
+          units: i.units,
           quantity: i.quantity,
           price: i.price,
         })),
@@ -76,6 +83,7 @@ export default function Checkout({ onBack }) {
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, {
         publicKey: EMAILJS_PUBLIC_KEY,
       });
+
       clearCart();
       setSent(true);
     } catch (err) {
@@ -95,7 +103,7 @@ export default function Checkout({ onBack }) {
     );
   }
 
-  // NEW: guests cannot check out
+  // Guests cannot check out
   if (!user) {
     return (
       <section className="checkout">
@@ -125,18 +133,23 @@ export default function Checkout({ onBack }) {
         <div className="checkout-main">
           <fieldset>
             <legend>Din information</legend>
+
             <Field label="Namn" error={errors.name}>
               <input value={form.name} onChange={(e) => update('name', e.target.value)} />
             </Field>
+
             <Field label="Mobilnummer" error={errors.phone}>
               <input type="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
             </Field>
+
             <Field label="Email" error={errors.email}>
               <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} />
             </Field>
+
             <Field label="Adress" error={errors.address}>
               <input value={form.address} onChange={(e) => update('address', e.target.value)} />
             </Field>
+
             <Field label="Meddelande (frivilligt)">
               <textarea rows="2" value={form.notes} onChange={(e) => update('notes', e.target.value)} />
             </Field>
@@ -146,9 +159,10 @@ export default function Checkout({ onBack }) {
         <aside className="checkout-summary">
           <h3>Order</h3>
           <ul>
+            {/* PACK: key is the line key, and the pack shows after the name */}
             {items.map((i) => (
-              <li key={i.id}>
-                <span>{i.name} × {i.quantity}</span>
+              <li key={i.lineKey}>
+                <span>{i.name} ({i.packLabel}) × {i.quantity}</span>
                 <span>{(i.price * i.quantity).toFixed(2)} Kr</span>
               </li>
             ))}
@@ -157,9 +171,7 @@ export default function Checkout({ onBack }) {
             <strong>Totalt</strong>
             <strong>{subtotal.toFixed(2)} Kr</strong>
           </div>
-
           {sendError && <p className="error">{sendError}</p>}
-
           <button type="submit" className="checkout-btn" disabled={sending}>
             {sending ? 'Skickar...' : 'Skicka beställning'}
           </button>

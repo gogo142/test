@@ -26,17 +26,21 @@ function Panel({ onClose, children }) {
 }
 
 export default function CartPanel({ onCheckout }) {
-  const { items, subtotal, isOpen, setIsOpen, removeItem, updateQuantity, clearCart } = useCart();
+  const { items, subtotal, isOpen, setIsOpen, removeItem, updateQuantity, clearCart } =
+    useCart();
   const { user } = useAuth();
 
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
+    return () => {
+      document.body.style.overflow = prev;
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
+
   const close = () => setIsOpen(false);
 
   if (!user) {
@@ -49,8 +53,9 @@ export default function CartPanel({ onCheckout }) {
 
   function change(item, direction) {
     const next = item.quantity + direction;
-    if (next < 1) return removeItem(item.id);
-    updateQuantity(item.id, next);
+    // PACK: lineKey instead of id
+    if (next < 1) return removeItem(item.lineKey);
+    updateQuantity(item.lineKey, next);
   }
 
   function handleClear() {
@@ -64,17 +69,24 @@ export default function CartPanel({ onCheckout }) {
       ) : (
         <>
           <ul className="cart-list">
+            {/* PACK: key is the line key */}
             {items.map((item) => (
-              <li key={item.id}>
+              <li key={item.lineKey}>
                 <div className="cart-item-info">
                   <strong>{item.name}</strong>
                   <span>{fmt.format(item.price * item.quantity)}</span>
                 </div>
+                {/* PACK: the pack under the name */}
+                <div className="cart-item-pack">
+                  {item.packLabel} ({item.units} styck)
+                </div>
                 <div className="cart-item-controls">
                   <button onClick={() => change(item, -1)} aria-label={`Minska ${item.name}`}>−</button>
-                  <span>{item.quantity} st</span>
+                  {/* PACK: kolli lines say kolli */}
+                  <span>{item.quantity} {item.packId === 'kolli' ? 'kolli' : 'st'}</span>
                   <button onClick={() => change(item, 1)} aria-label={`Öka ${item.name}`}>+</button>
-                  <button className="remove" onClick={() => removeItem(item.id)}>Ta bort</button>
+                  {/* PACK: lineKey instead of id */}
+                  <button className="remove" onClick={() => removeItem(item.lineKey)}>Ta bort</button>
                 </div>
               </li>
             ))}
@@ -87,7 +99,10 @@ export default function CartPanel({ onCheckout }) {
             </div>
             <button
               className="checkout-btn"
-              onClick={() => { close(); onCheckout(); }}
+              onClick={() => {
+                close();
+                onCheckout();
+              }}
             >
               Gå till kassan
             </button>

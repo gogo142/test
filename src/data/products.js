@@ -43,6 +43,15 @@ export const products = [
   //kolonial
 ];
 
+export const PACKS = [
+  { id: 'styck', label: 'Styck', units: 1 },
+  { id: 'kolli', label: 'Kolli', units: 12 },
+];
+
+export function getPack(packId) {
+  return PACKS.find((p) => p.id === packId) || PACKS[0];
+}
+
 export const PAGE_SIZE = 12;
 
 export function getProductById(id) {

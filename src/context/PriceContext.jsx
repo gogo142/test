@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../api';
-import { products } from '../data/products';
+import { products, getPack } from '../data/products';
 
 const PriceContext = createContext(null);
+
+const keyOf = (productId, packId) => productId + ':' + packId;
 
 export function PriceProvider({ children }) {
   const [overrides, setOverrides] = useState({});
@@ -12,11 +14,11 @@ export function PriceProvider({ children }) {
       const list = await api('/prices');
       const map = {};
       list.forEach((o) => {
-        map[o.productId] = o.price;
+        map[keyOf(o.productId, o.packId || 'styck')] = o.price;
       });
       setOverrides(map);
     } catch (err) {
-      // If the back end is down, the prices from the products file are used.
+      // If the back end is down, the default prices are used.
     }
   }
 
@@ -24,12 +26,21 @@ export function PriceProvider({ children }) {
     reload();
   }, []);
 
-  function getPrice(product) {
-    return overrides[product.id] ?? product.price;
+  // True if the admin has set this price by hand
+  function hasOverride(product, packId = 'styck') {
+    return overrides[keyOf(product.id, packId)] !== undefined;
+  }
+
+  function getPrice(product, packId = 'styck') {
+    const own = overrides[keyOf(product.id, packId)];
+    if (own !== undefined) return own;
+    // Default: the Styck price times the units in the pack
+    const styck = overrides[keyOf(product.id, 'styck')] ?? product.price;
+    return Math.round(styck * getPack(packId).units * 100) / 100;
   }
 
   return (
-    <PriceContext.Provider value={{ getPrice, reload, products }}>
+    <PriceContext.Provider value={{ getPrice, hasOverride, reload, products }}>
       {children}
     </PriceContext.Provider>
   );

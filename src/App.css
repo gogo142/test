@@ -1307,3 +1307,132 @@ margin-top: 48px;
     font-size: 14px;
   }
 }
+/* ---------- Pack picker (Styck / Kolli) ---------- */
+.pack-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #666;
+  margin: 20px 0 8px;
+}
+
+.pack-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pack-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "radio name"
+    "units units";
+  column-gap: 8px;
+  align-items: center;
+  min-width: 100px;
+  padding: 8px 14px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pack-option:hover {
+  border-color: #b9c9b4;
+}
+
+.pack-option.active {
+  border-color: var(--green);
+  background: #effaf1;
+}
+
+.pack-option:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.pack-radio {
+  grid-area: radio;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid #999;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pack-option.active .pack-radio {
+  border-color: var(--green);
+  background: radial-gradient(circle, var(--green) 0 4px, #fff 5px);
+}
+
+.pack-name {
+  grid-area: name;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.pack-units {
+  grid-area: units;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ---------- Admin price table ---------- */
+.admin-price-head,
+.admin-price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.admin-price-head {
+  font-weight: 600;
+  font-size: 14px;
+  color: #666;
+  border-bottom: 1px solid #e3e3e3;
+  padding-bottom: 8px;
+  margin-top: 8px;
+}
+
+.admin-price-col {
+  width: 110px;
+  box-sizing: border-box;
+}
+
+.admin-price-row input.admin-price-col {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin-price-row input.admin-price-col::placeholder {
+  color: #aaa;
+}
+
+@media (max-width: 640px) {
+  .pack-picker {
+    justify-content: center;
+  }
+
+  .pack-label {
+    text-align: center;
+  }
+
+  .admin-price-col {
+    width: 80px;
+  }
+}
+.cart-item-pack {
+  font-size: 13px;
+  color: #666;
+  margin-top: 2px;
+}

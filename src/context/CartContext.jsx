@@ -7,11 +7,23 @@ function cartKey(user) {
   return user ? 'cart-' + user.id : null;
 }
 
+function lineKeyOf(productId, packId) {
+  return productId + ':' + packId;
+}
+
 function loadCart(key) {
   if (!key) return [];
   try {
     const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : [];
+    const items = saved ? JSON.parse(saved) : [];
+    // Upgrade carts saved before packs existed
+    return items.map((i) => ({
+      packId: 'styck',
+      packLabel: 'Styck',
+      units: 1,
+      ...i,
+      lineKey: i.lineKey || lineKeyOf(i.id, i.packId || 'styck'),
+    }));
   } catch {
     return [];
   }
@@ -20,36 +32,41 @@ function loadCart(key) {
 export function CartProvider({ children }) {
   const { user } = useAuth();
   const key = cartKey(user);
-
   const [items, setItems] = useState(() => loadCart(key));
   const [isOpen, setIsOpen] = useState(false);
 
-  // When the user changes (login or logout), load that user's cart
   useEffect(() => {
     setItems(loadCart(key));
     setIsOpen(false);
   }, [key]);
 
-  // Save the cart under the user's own key
   useEffect(() => {
     if (key) localStorage.setItem(key, JSON.stringify(items));
   }, [items, key]);
 
-  function addItem(product, quantity = 1) {
+  // pack = { id, label, units }, price = the price of that pack
+  function addItem(product, pack, price, quantity = 1) {
+    const lineKey = lineKeyOf(product.id, pack.id);
     setItems((current) => {
-      const existing = current.find((i) => i.id === product.id);
+      const existing = current.find((i) => i.lineKey === lineKey);
       if (existing) {
         return current.map((i) =>
-          i.id === product.id ? { ...i, quantity: i.quantity + quantity } : i
+          i.lineKey === lineKey
+            ? { ...i, price, quantity: i.quantity + quantity }
+            : i
         );
       }
       return [
         ...current,
         {
+          lineKey,
           id: product.id,
           name: product.name,
-          price: product.price,
           image: product.image,
+          packId: pack.id,
+          packLabel: pack.label,
+          units: pack.units,
+          price,
           quantity,
         },
       ];
@@ -57,13 +74,13 @@ export function CartProvider({ children }) {
     setIsOpen(true);
   }
 
-  function removeItem(id) {
-    setItems((current) => current.filter((i) => i.id !== id));
+  function removeItem(lineKey) {
+    setItems((current) => current.filter((i) => i.lineKey !== lineKey));
   }
 
-  function updateQuantity(id, quantity) {
+  function updateQuantity(lineKey, quantity) {
     setItems((current) =>
-      current.map((i) => (i.id === id ? { ...i, quantity } : i))
+      current.map((i) => (i.lineKey === lineKey ? { ...i, quantity } : i))
     );
   }
 
@@ -77,15 +94,8 @@ export function CartProvider({ children }) {
   return (
     <CartContext.Provider
       value={{
-        items,
-        itemCount,
-        subtotal,
-        isOpen,
-        setIsOpen,
-        addItem,
-        removeItem,
-        updateQuantity,
-        clearCart,
+        items, itemCount, subtotal, isOpen, setIsOpen,
+        addItem, removeItem, updateQuantity, clearCart,
       }}
     >
       {children}
