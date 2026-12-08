@@ -73,6 +73,16 @@ function App() {
     window.scrollTo(0, 0);
   }
 
+  function openAccount() {
+    setPage('account');
+    window.scrollTo(0, 0);
+  }
+
+  function openAdmin() {
+    setPage('admin');
+    window.scrollTo(0, 0);
+  }
+
   function closeProduct() {
     setPage(previousPage);
     window.scrollTo(0, 0);
@@ -83,6 +93,9 @@ function App() {
       <Header
         onSearch={handleSearch}
         onLogin={openLogin}
+        onAccount={openAccount}
+        onAdmin={openAdmin}
+        unseen={unseen}
         showSearch={page === 'shop' || page === 'product' || page === 'category'}
       />
       <CartPanel onCheckout={() => setPage('checkout')} />
@@ -150,36 +163,8 @@ function App() {
               window.scrollTo(0, 0);
             }}
           >
-            {page === 'admin' ? <TbArrowBack /> : <CiCirclePlus />}
-            {unseen > 0 && page !== 'admin' && (
-              <span
-                style={{
-                  background: '#b00020',
-                  color: '#fff',
-                  borderRadius: 10,
-                  padding: '1px 6px',
-                  marginLeft: 6,
-                  fontSize: 11,
-                }}
-              >
-                {unseen}
-              </span>
-            )}
-          </button>
-        </div>
-      )}
-
-      {user && !isAdmin && (
-        <div style={{ textAlign: 'center', marginTop: 24 }}>
-          <button
-            className="link-btn"
-            style={{ color: '#666', fontSize: 13 }}
-            onClick={() => {
-              setPage('account');
-              window.scrollTo(0, 0);
-            }}
-          >
-            Mitt konto
+            
+          
           </button>
         </div>
       )}
