@@ -86,13 +86,13 @@ export default function ProductPage({ productId, onOpen, onBack, onLogin }) {
           <PriceGate onLogin={onLogin}>
             <p className="detail-price">{fmt.format(price)}</p>
           </PriceGate>
-
+          {/* 
           <div className="qty-row detail-qty">
             <button onClick={decrease} aria-label="Minska antal">−</button>
             <span className="qty">{quantity} {pack.id === 'kolli' ? 'kolli' : 'st'}</span>
             <button onClick={increase} aria-label="Öka antal">+</button>
           </div>
-
+          */}
           <button
             className="add-btn detail-add"
             onClick={user ? handleAdd : onLogin}
