@@ -74,6 +74,11 @@ section {
   gap: 16px;
 }
 
+.cat_title{
+  font-weight: 300;
+  font-size: 35px;
+}
+
 .category-tile {
   background: var(--light);
   padding: 24px;
@@ -612,6 +617,13 @@ color: #000;
   overscroll-behavior: contain;
 }
 
+.icon_cart{
+  margin-top: 10px;
+  margin-right: 5px;
+  font-size: 30px;
+  color: #000;
+}
+
 .cart-header {
   display: flex;
   justify-content: space-between;
@@ -620,6 +632,7 @@ color: #000;
 
 .cart-header h2 {
   margin: 0;
+  font-weight: 300;
 }
 
 .cart-header button {
@@ -916,7 +929,7 @@ color: #000;
   width: 230px;
   height: 50px;
   font-size: 15px;
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 .related {
@@ -1051,6 +1064,10 @@ color: #000;
     background: var(--light);
     border-radius: 8px;
     cursor: pointer;
+  }
+
+  .cat_title{
+    font-size: 20px;
   }
 
   .categories-toggle .arrow {
@@ -1498,7 +1515,8 @@ margin-top: 48px;
 .login_title{
   font-size: 35px;
   font-weight: 300;
-  padding-bottom: 10px;
+  margin-top: 30px;
+  margin-bottom: 20px;
 }
 
 .related_title{
@@ -1804,4 +1822,189 @@ margin-top: 48px;
   .admin-pager {
     flex-wrap: wrap;
   }
+}
+
+.pack-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.pack-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "radio name"
+    ". units";
+  column-gap: 10px;
+  align-items: center;
+  padding: 6px 0 12px;
+  border: none;
+  border-bottom: 2px solid #e3e3e3;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.pack-option::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.pack-option.active::after {
+  transform: scaleX(1);
+}
+
+.pack-option:hover {
+  border-bottom-color: #b9c9b4;
+}
+
+.pack-option:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* Small square indicator instead of a circle */
+.pack-radio {
+  grid-area: radio;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid #999;
+  border-radius: 3px;
+  background: #fff;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pack-option.active .pack-radio {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.pack-name {
+  grid-area: name;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.pack-units {
+  grid-area: units;
+  font-size: 13px;
+  color: #666;
+}
+
+.detail-price {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  margin: 8px 0 24px;
+  letter-spacing: -0.02em;
+}
+
+.pack-picker {
+  padding-top: 100px;
+  position: relative;
+  display: inline-flex;
+  gap: 0;
+  padding: 6px;
+  margin: 0 0 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.pack-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pack-option:focus-visible {
+  outline-offset: 2px;
+  background-color: red;
+}
+
+.pack-radio {
+  display: none;
+}
+
+.pack-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.pack-units {
+  font-size: 12px;
+  color: #666;
+}
+
+.pack-option.active .pack-name,
+.pack-option.active .pack-units {
+  color: #fff;
+}
+
+/* The bead */
+.pack-bead {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  z-index: 0;
+  transition:
+    left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pack-option,
+.pack-option:hover,
+.pack-option:focus,
+.pack-option:active {
+  text-decoration: none;
+  border: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.pack-option::after {
+  content: none;
+}
+
+.pack-option.active {
+  background: var(--green);
+  border-radius: 999px;
+}
+
+.pack-option.active .pack-name,
+.pack-option.active .pack-units {
+  color: #fff;
 }

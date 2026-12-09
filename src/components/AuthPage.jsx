@@ -76,7 +76,7 @@ async function handleSubmit(ev) {
           </button>
         </div>
 
-        <h2 className='login_title'>{mode === 'login' ? 'Välkommen' : 'Gå med PrimaFresh'}</h2>
+        <div className='login_title'>{mode === 'login' ? 'Välkommen' : 'Gå med PrimaFresh'}</div>
 
         <form onSubmit={handleSubmit} noValidate>
           {mode === 'register' && (

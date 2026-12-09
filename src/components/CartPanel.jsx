@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { IoCloseOutline } from "react-icons/io5";
 
 const fmt = new Intl.NumberFormat('sv-SE', { style: 'currency', currency: 'SEK' });
 
@@ -17,7 +18,7 @@ function Panel({ onClose, children }) {
       <aside className="cart-panel" role="dialog" aria-modal="true" aria-label="Din order">
         <div className="cart-header">
           <h2>Din order</h2>
-          <button onClick={onClose} aria-label="Stäng korgen">✕</button>
+          <div className='icon_cart' onClick={onClose} aria-label="Stäng korgen"><IoCloseOutline /></div>
         </div>
         {children}
       </aside>
@@ -94,7 +95,7 @@ export default function CartPanel({ onCheckout }) {
 
           <div className="cart-footer">
             <div className="cart-total">
-              <span>Total</span>
+              <span>Totalt</span>
               <strong>{fmt.format(subtotal)}</strong>
             </div>
             <button

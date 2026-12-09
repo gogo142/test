@@ -18,7 +18,7 @@ export default function CategoryTiles({ onSelect }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >
-        <span>Filter</span>
+        <div className='cat_title'>Filter</div>
         <span className={`arrow ${open ? 'up' : ''}`}>▾</span>
       </button>
 

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { usePrices } from '../context/PriceContext';
 import { PACKS } from '../data/products';
+import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack } from "react-icons/io";
 
 const ADMIN_PAGE_SIZE = 30;
 
@@ -239,17 +241,17 @@ export default function Admin() {
                 disabled={currentPage === 1}
                 onClick={() => setPage(currentPage - 1)}
               >
-                Föregående
+                <IoIosArrowBack />
               </button>
               <span className="admin-muted">
-                Sida {currentPage} av {totalPages} ({filtered.length} produkter)
+                {currentPage} av {totalPages}
               </span>
               <button
                 className="login-btn"
                 disabled={currentPage === totalPages}
                 onClick={() => setPage(currentPage + 1)}
               >
-                Nästa
+                <IoIosArrowForward />
               </button>
             </div>
           )}

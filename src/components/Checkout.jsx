@@ -146,7 +146,7 @@ export default function Checkout({ onBack }) {
               <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} />
             </Field>
 
-            <Field label="Adress" error={errors.address}>
+            <Field label="Företag" error={errors.address}>
               <input value={form.address} onChange={(e) => update('address', e.target.value)} />
             </Field>
 
