@@ -925,6 +925,12 @@ color: #000;
   margin: 16px 0;
 }
 
+.qty-btn{
+  color: #000;
+  align-items: center;
+  justify-content: center;
+}
+
 .detail-add {
   width: 230px;
   height: 50px;

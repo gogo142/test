@@ -113,9 +113,9 @@ useLayoutEffect(() => {
           </div>
 
           <div className="qty-row detail-qty">
-            <button onClick={decrease} aria-label="Minska antal">−</button>
+            <button className='qty-btn' onClick={decrease} aria-label="Minska antal">−</button>
             <span className="qty">{quantity} {pack.unitLabel ?? 'st'}</span>
-            <button onClick={increase} aria-label="Öka antal">+</button>
+            <button className='qty-btn' onClick={increase} aria-label="Öka antal">+</button>
           </div>
 
           <button
