@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { usePrices } from '../context/PriceContext';
 import { PACKS } from '../data/products';
-import { IoIosArrowForward } from "react-icons/io";
-import { IoIosArrowBack } from "react-icons/io";
+import { IoIosArrowForward } from 'react-icons/io';
+import { IoIosArrowBack } from 'react-icons/io';
 
 const ADMIN_PAGE_SIZE = 30;
 
@@ -59,6 +59,28 @@ export default function Admin() {
   async function markSeen() {
     await api('/orders/mark-seen', 'PUT');
     loadOrders();
+  }
+
+  async function deleteOrder(id) {
+    if (!window.confirm('Ta bort den här beställningen?')) return;
+    try {
+      await api('/orders/' + id, 'DELETE');
+      setMessage('Beställningen togs bort.');
+      loadOrders();
+    } catch (err) {
+      setMessage(err.message);
+    }
+  }
+
+  async function deleteAllOrders() {
+    if (!window.confirm('Ta bort ALLA beställningar? Det går inte att ångra.')) return;
+    try {
+      await api('/orders', 'DELETE');
+      setMessage('Alla beställningar togs bort.');
+      loadOrders();
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
   // Category list built from the products, with a count for each
@@ -119,11 +141,18 @@ export default function Admin() {
                 ? 'Inga beställningar än.'
                 : orders.length + ' beställningar'}
             </span>
-            {unseen > 0 && (
-              <button className="login-btn" onClick={markSeen}>
-                Markera alla som sedda
-              </button>
-            )}
+            <div style={{ display: 'flex', gap: 8 }}>
+              {unseen > 0 && (
+                <button className="login-btn" onClick={markSeen}>
+                  Markera alla som sedda
+                </button>
+              )}
+              {orders.length > 0 && (
+                <button className="login-btn danger-btn" onClick={deleteAllOrders}>
+                  Ta bort alla
+                </button>
+              )}
+            </div>
           </div>
 
           {orders.map((o) => (
@@ -136,9 +165,18 @@ export default function Admin() {
                   <strong>{o.user?.email}</strong>
                   {!o.seenByAdmin && <span className="order-new-tag">Ny</span>}
                 </div>
-                <span className="admin-muted">
-                  {new Date(o.createdAt).toLocaleString('sv-SE')}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span className="admin-muted">
+                    {new Date(o.createdAt).toLocaleString('sv-SE')}
+                  </span>
+                  <button
+                    className="order-delete"
+                    onClick={() => deleteOrder(o._id)}
+                    aria-label="Ta bort beställning"
+                  >
+                    Ta bort
+                  </button>
+                </div>
               </div>
 
               <ul className="order-lines">
@@ -174,7 +212,7 @@ export default function Admin() {
               }}
             />
             <select
-              className='option'
+              className="option"
               value={cat}
               onChange={(e) => {
                 setCat(e.target.value);
@@ -217,6 +255,10 @@ export default function Admin() {
                       : ''
                   }
                   placeholder={String(getPrice(p, pack.id))}
+                  onKeyDown={(e) => {
+                    // Enter saves too, by leaving the field
+                    if (e.key === 'Enter') e.target.blur();
+                  }}
                   onBlur={(e) => {
                     const was =
                       hasOverride(p, pack.id) || pack.id === 'styck'

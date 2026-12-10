@@ -2014,3 +2014,36 @@ margin-top: 48px;
 .pack-option.active .pack-units {
   color: #fff;
 }
+
+/* ---------- Admin: delete orders ---------- */
+.order-delete {
+  background: none;
+  border: 1px solid #b00020;
+  color: #b00020;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.order-delete:hover {
+  background: #b00020;
+  color: #fff;
+}
+
+.login-btn.danger-btn {
+  border-color: #b00020;
+  color: #b00020;
+}
+
+.login-btn.danger-btn:hover {
+  background: #b00020;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .admin-toolbar > div {
+    flex-direction: column;
+  }
+}
