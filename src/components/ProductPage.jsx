@@ -4,18 +4,20 @@ import { useAuth } from '../context/AuthContext';
 import { usePrices } from '../context/PriceContext';
 import PriceGate from './PriceGate';
 import ProductCard from './ProductCard';
-import { products, getProductById, PACKS, getPack } from '../data/products';
+import { products, getProductById } from '../data/products';
 
 const fmt = new Intl.NumberFormat('sv-SE', { style: 'currency', currency: 'SEK' });
 
 export default function ProductPage({ productId, onOpen, onBack, onLogin }) {
+  const { getPrice, getPacks, getPack } = usePrices();
   const { user } = useAuth();
   const { addItem } = useCart();
-  const { getPrice } = usePrices();
   const product = getProductById(productId);
 
   const [quantity, setQuantity] = useState(1);
-  const [packId, setPackId] = useState(PACKS[0].id);
+  const packs = product ? getPacks(product) : [];
+  const [packId, setPackId] = useState(null);
+  const pack = product ? getPack(product, packId) : null;
   const [added, setAdded] = useState(false);
 
   const pickerRef = useRef(null);
@@ -27,8 +29,13 @@ function moveBead(el) {
 }
 
 useLayoutEffect(() => {
+  setPackId(null);
+  setQuantity(1);
+}, [productId]);
+
+useLayoutEffect(() => {
   moveBead(pickerRef.current?.querySelector('.pack-option.active'));
-}, [product]);
+}, [product, pack?.id, packs.length]);
 
   if (!product) {
     return (
@@ -39,7 +46,6 @@ useLayoutEffect(() => {
     );
   }
 
-  const pack = getPack(packId);
   const price = getPrice(product, pack.id);
   const total = price * quantity;
   const related = products.filter((p) => p.id !== product.id).slice(0, 4);
@@ -93,23 +99,20 @@ useLayoutEffect(() => {
               style={{ left: bead.left, width: bead.width }}
               aria-hidden="true"
             />
-            {PACKS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                role="radio"
-                aria-checked={p.id === packId}
-                className={'pack-option' + (p.id === packId ? ' active' : '')}
-                onClick={(e) => {
-                setPackId(p.id);
-                moveBead(e.currentTarget);
-                }}
-              >
-                <span className="pack-radio" aria-hidden="true" />
-                <span className="pack-name">{p.label}</span>
-                <span className="pack-units">{p.units} styck</span>
-              </button>
-            ))}
+            {packs.map((p) => (
+  <button
+    key={p.id}
+    type="button"
+    role="radio"
+    aria-checked={p.id === pack.id}
+    className={'pack-option' + (p.id === pack.id ? ' active' : '')}
+    onClick={() => setPackId(p.id)}
+  >
+    <span className="pack-radio" aria-hidden="true" />
+    <span className="pack-name">{p.label}</span>
+    {p.units && <span className="pack-units">{p.units}</span>}
+  </button>
+))}
           </div>
 
           <div className="qty-row detail-qty">

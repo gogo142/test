@@ -7,8 +7,78 @@ import { IoIosArrowBack } from 'react-icons/io';
 
 const ADMIN_PAGE_SIZE = 30;
 
+// Editor for one product's packs. Add, rename and remove rows, then save.
+function PackEditor({ initial, onSave, onReset, canReset }) {
+  const [rows, setRows] = useState(initial);
+
+  function update(index, field, value) {
+    setRows((r) => r.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
+  }
+
+  function addRow() {
+    setRows((r) => [
+      ...r,
+      { id: 'pack' + Date.now(), label: '', units: '', unitLabel: 'st', price: '' },
+    ]);
+  }
+
+  function removeRow(index) {
+    setRows((r) => r.filter((_, i) => i !== index));
+  }
+
+  return (
+    <div className="pack-editor">
+      {rows.map((row, i) => (
+        <div key={row.id} className="pack-editor-row">
+          <input
+            placeholder="Namn, till exempel Kilo"
+            value={row.label}
+            onChange={(e) => update(i, 'label', e.target.value)}
+          />
+          <input
+            placeholder="Text under, till exempel 12 st"
+            value={row.units}
+            onChange={(e) => update(i, 'units', e.target.value)}
+          />
+          <input
+            placeholder="Enhet, till exempel kg"
+            value={row.unitLabel}
+            onChange={(e) => update(i, 'unitLabel', e.target.value)}
+          />
+          <input
+            type="number"
+            step="0.01"
+            min="0"
+            placeholder="Pris"
+            value={row.price}
+            onChange={(e) => update(i, 'price', e.target.value)}
+          />
+          <button type="button" className="order-delete" onClick={() => removeRow(i)}>
+            Ta bort
+          </button>
+        </div>
+      ))}
+
+      <div className="pack-editor-actions">
+        <button type="button" className="login-btn" onClick={addRow}>
+          + Lägg till förpackning
+        </button>
+        <button type="button" className="login-btn" onClick={() => onSave(rows)}>
+          Spara
+        </button>
+        {canReset && (
+          <button type="button" className="login-btn danger-btn" onClick={onReset}>
+            Återställ till standard
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Admin() {
-  const { products, getPrice, hasOverride, reload } = usePrices();
+  const { products, getPrice, getPacks, hasCustomPacks, hasOverride, reload } =
+    usePrices();
   const [tab, setTab] = useState('orders');
   const [orders, setOrders] = useState([]);
   const [unseen, setUnseen] = useState(0);
@@ -16,20 +86,25 @@ export default function Admin() {
   const [cat, setCat] = useState('all');
   const [page, setPage] = useState(1);
   const [message, setMessage] = useState('');
+  const [editingId, setEditingId] = useState(null);
 
-  async function loadOrders() {
+  async function loadOrders(showError = false) {
     try {
       setOrders(await api('/orders'));
       const { count } = await api('/orders/unseen-count');
       setUnseen(count);
     } catch (err) {
-      setMessage(err.message);
+      // Polling errors stay quiet, so the toast does not flicker every 5 seconds
+      if (showError) setMessage(err.message);
     }
   }
 
   useEffect(() => {
-    loadOrders();
-    const timer = setInterval(loadOrders, 5000);
+    loadOrders(true);
+    const timer = setInterval(() => {
+      // Skip the request while the browser tab is hidden
+      if (!document.hidden) loadOrders(false);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
@@ -40,8 +115,28 @@ export default function Admin() {
     return () => clearTimeout(t);
   }, [message]);
 
-  async function savePrice(product, pack, value) {
+  async function savePrice(product, pack, input) {
+    const value = input.value;
     const url = '/prices/' + product.id + '/' + pack.id;
+    const was =
+      hasOverride(product, pack.id) || pack.id === 'styck'
+        ? String(getPrice(product, pack.id))
+        : '';
+
+    // Validate before sending, and put the old value back if it is wrong
+    if (value !== '') {
+      const n = Number(value);
+      if (!Number.isFinite(n) || n < 0) {
+        input.value = was;
+        setMessage('Priset måste vara ett tal som är 0 eller mer.');
+        return;
+      }
+    } else if (pack.id === 'styck' && !hasOverride(product, 'styck')) {
+      input.value = was;
+      setMessage('Styckpriset kan inte vara tomt.');
+      return;
+    }
+
     try {
       if (value === '') {
         // Empty field: remove the override so the default comes back
@@ -52,13 +147,53 @@ export default function Admin() {
       await reload();
       setMessage('Priset sparades.');
     } catch (err) {
+      input.value = was;
+      setMessage(err.message);
+    }
+  }
+
+  async function savePacks(product, rows) {
+    const cleaned = rows.map((r) => ({
+      ...r,
+      label: r.label.trim(),
+      price: Number(r.price),
+    }));
+    if (cleaned.length === 0) {
+      setMessage('Minst en förpackning behövs.');
+      return;
+    }
+    if (cleaned.some((r) => !r.label || !Number.isFinite(r.price) || r.price < 0)) {
+      setMessage('Varje förpackning behöver namn och ett giltigt pris.');
+      return;
+    }
+    try {
+      await api('/packs/' + product.id, 'PUT', { packs: cleaned });
+      await reload();
+      setEditingId(null);
+      setMessage('Förpackningarna sparades.');
+    } catch (err) {
+      setMessage(err.message);
+    }
+  }
+
+  async function resetPacks(product) {
+    try {
+      await api('/packs/' + product.id, 'DELETE');
+      await reload();
+      setEditingId(null);
+      setMessage('Standardförpackningar återställda.');
+    } catch (err) {
       setMessage(err.message);
     }
   }
 
   async function markSeen() {
-    await api('/orders/mark-seen', 'PUT');
-    loadOrders();
+    try {
+      await api('/orders/mark-seen', 'PUT');
+      loadOrders(true);
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
   async function deleteOrder(id) {
@@ -66,7 +201,7 @@ export default function Admin() {
     try {
       await api('/orders/' + id, 'DELETE');
       setMessage('Beställningen togs bort.');
-      loadOrders();
+      loadOrders(true);
     } catch (err) {
       setMessage(err.message);
     }
@@ -77,7 +212,7 @@ export default function Admin() {
     try {
       await api('/orders', 'DELETE');
       setMessage('Alla beställningar togs bort.');
-      loadOrders();
+      loadOrders(true);
     } catch (err) {
       setMessage(err.message);
     }
@@ -235,40 +370,76 @@ export default function Admin() {
                 {pack.label} ({pack.units} st)
               </span>
             ))}
+            <span className="admin-price-col" />
           </div>
 
           {shown.map((p) => (
-            <div key={p.id} className="admin-price-row">
-              <span style={{ flex: 1 }}>{p.name}</span>
-              {PACKS.map((pack) => (
-                <input
-                  key={pack.id + ':' + getPrice(p, pack.id) + ':' + hasOverride(p, pack.id)}
-                  className="admin-price-col"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  // Styck always shows a value. Kolli shows its own price only
-                  // when set, otherwise the default as a placeholder.
-                  defaultValue={
-                    pack.id === 'styck' || hasOverride(p, pack.id)
-                      ? getPrice(p, pack.id)
-                      : ''
-                  }
-                  placeholder={String(getPrice(p, pack.id))}
-                  onKeyDown={(e) => {
-                    // Enter saves too, by leaving the field
-                    if (e.key === 'Enter') e.target.blur();
-                  }}
-                  onBlur={(e) => {
-                    const was =
-                      hasOverride(p, pack.id) || pack.id === 'styck'
-                        ? String(getPrice(p, pack.id))
-                        : '';
-                    // Only save when the value actually changed
-                    if (e.target.value !== was) savePrice(p, pack, e.target.value);
-                  }}
+            <div key={p.id}>
+              <div className="admin-price-row">
+                <span style={{ flex: 1 }}>{p.name}</span>
+
+                {hasCustomPacks(p) ? (
+                  // Custom packs: show them as text, edit them in the editor
+                  <span className="admin-muted" style={{ flex: 1 }}>
+                    {getPacks(p)
+                      .map((k) => k.label + ' ' + getPrice(p, k.id) + ' Kr')
+                      .join(' · ')}
+                  </span>
+                ) : (
+                  PACKS.map((pack) => (
+                    <input
+                      key={pack.id + ':' + getPrice(p, pack.id) + ':' + hasOverride(p, pack.id)}
+                      className="admin-price-col"
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      // Styck always shows a value. Kolli shows its own price only
+                      // when set, otherwise the default as a placeholder.
+                      defaultValue={
+                        pack.id === 'styck' || hasOverride(p, pack.id)
+                          ? getPrice(p, pack.id)
+                          : ''
+                      }
+                      placeholder={String(getPrice(p, pack.id))}
+                      onKeyDown={(e) => {
+                        // Enter saves too, by leaving the field
+                        if (e.key === 'Enter') e.target.blur();
+                      }}
+                      onBlur={(e) => {
+                        const was =
+                          hasOverride(p, pack.id) || pack.id === 'styck'
+                            ? String(getPrice(p, pack.id))
+                            : '';
+                        // Only save when the value actually changed
+                        if (e.target.value !== was) savePrice(p, pack, e.target);
+                      }}
+                    />
+                  ))
+                )}
+
+                <button
+                  type="button"
+                  className="login-btn"
+                  onClick={() => setEditingId(editingId === p.id ? null : p.id)}
+                >
+                  Förpackningar
+                </button>
+              </div>
+
+              {editingId === p.id && (
+                <PackEditor
+                  initial={getPacks(p).map((k) => ({
+                    id: k.id,
+                    label: k.label,
+                    units: k.units,
+                    unitLabel: k.unitLabel,
+                    price: getPrice(p, k.id),
+                  }))}
+                  canReset={hasCustomPacks(p)}
+                  onSave={(rows) => savePacks(p, rows)}
+                  onReset={() => resetPacks(p)}
                 />
-              ))}
+              )}
             </div>
           ))}
 

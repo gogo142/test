@@ -2047,3 +2047,39 @@ margin-top: 48px;
     flex-direction: column;
   }
 }
+.pack-editor {
+  background: var(--light);
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 4px 0 12px;
+}
+
+.pack-editor-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pack-editor-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.pack-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .pack-editor-row {
+    flex-direction: column;
+  }
+}
